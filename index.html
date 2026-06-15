@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Raj English Growth Tracker - A gamified English habit builder, vocabulary vault, speaking coach, and progress tracking dashboard.">
+  <title>Raj English Growth Tracker</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Celebration Canvas for Confetti -->
+  <canvas id="celebration-canvas"></canvas>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation for Desktop / Bottom Bar for Mobile -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+          <path d="M6 6h10M6 10h10M6 14h10"/>
+        </svg>
+        <span class="logo-text">Growth Tracker</span>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-tab="dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="9" rx="1"/>
+            <rect x="14" y="3" width="7" height="5" rx="1"/>
+            <rect x="14" y="12" width="7" height="9" rx="1"/>
+            <rect x="3" y="16" width="7" height="5" rx="1"/>
+          </svg>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-item" data-tab="checklist">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 11 12 14 22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          <span class="nav-label">Daily Actions</span>
+        </button>
+        <button class="nav-item" data-tab="vocabulary">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z"/>
+            <path d="M9 9h6M9 13h6"/>
+          </svg>
+          <span class="nav-label">Vocab Vault</span>
+        </button>
+        <button class="nav-item" data-tab="notes">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4z"/>
+          </svg>
+          <span class="nav-label">Journal & Notes</span>
+        </button>
+        <button class="nav-item" data-tab="practice">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span class="nav-label">Practice Arena</span>
+        </button>
+        <button class="nav-item" data-tab="analytics">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          <span class="nav-label">Analytics</span>
+        </button>
+        <button class="nav-item" data-tab="settings">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span class="nav-label">Settings</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Header (Dynamic Info Bar) -->
+      <header class="main-header">
+        <div class="header-left">
+          <h1 class="header-title">Raj English Growth Tracker</h1>
+          <p class="header-subtitle" id="current-date-display"></p>
+        </div>
+        <div class="header-right">
+          <!-- Level & XP Status -->
+          <div class="header-stat-box level-box">
+            <span class="stat-prefix">LVL</span>
+            <span class="stat-value" id="header-level">1</span>
+          </div>
+          <!-- Streak Indicator -->
+          <div class="header-stat-box streak-box" id="header-streak-container">
+            <svg class="streak-fire" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5Z"/>
+            </svg>
+            <span class="stat-value" id="header-streak">0</span>
+          </div>
+          <!-- Quick Theme Toggle -->
+          <button id="quick-theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Main View Viewport -->
+      <div class="view-viewport">
+
+        <!-- ================= DASHBOARD VIEW ================= -->
+        <section id="dashboard" class="tab-content active">
+          <!-- Dream Tracker & Welcome Banner -->
+          <div class="card banner-card">
+            <div class="banner-content">
+              <h2>Welcome to Your English Journey!</h2>
+              <p>Your ultimate tracking space to master vocabulary, pronunciation, listening, and conversational skills.</p>
+              
+              <!-- Dream Goal Tracker -->
+              <div class="dream-tracker">
+                <span class="dream-label">My English Goal:</span>
+                <div class="dream-goal-display">
+                  <span id="dream-goal-text">Preparing for job interviews & improving daily communication</span>
+                  <button class="edit-btn" id="edit-dream-goal-btn">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4z"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="banner-coach-card">
+              <div class="coach-avatar">👨‍🏫</div>
+              <div class="coach-feedback">
+                <h4>Personal Coach Feedback</h4>
+                <p id="coach-message">Getting started is the hardest part. Finish today's first task and let's build consistency!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Stats Grid -->
+          <div class="stats-grid">
+            <!-- XP Progress Card -->
+            <div class="card stat-card xp-stat-card">
+              <div class="stat-card-header">
+                <h3>Level Progress</h3>
+                <span class="badge" id="level-badge-name">Beginner</span>
+              </div>
+              <div class="xp-display">
+                <span class="xp-num"><strong id="current-xp">0</strong> XP</span>
+                <span class="xp-divider">/</span>
+                <span class="xp-total" id="next-level-xp">100 XP</span>
+              </div>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="xp-progress-bar" style="width: 0%;"></div>
+              </div>
+              <span class="stat-card-footer" id="total-xp-display">Total Earned: 0 XP</span>
+            </div>
+
+            <!-- Streak Card -->
+            <div class="card stat-card streak-stat-card">
+              <h3>Consistency & Streaks</h3>
+              <div class="streak-numbers">
+                <div class="streak-indicator-box">
+                  <span class="streak-large-number" id="stats-current-streak">0</span>
+                  <span class="streak-label">Current Streak</span>
+                </div>
+                <div class="streak-indicator-box">
+                  <span class="streak-large-number" id="stats-best-streak">0</span>
+                  <span class="streak-label">Best Streak</span>
+                </div>
+              </div>
+              <span class="stat-card-footer" id="stats-total-days">Total Study Days: 0</span>
+            </div>
+
+            <!-- Today's Checklist Progress -->
+            <div class="card stat-card today-progress-card">
+              <h3>Today's Completion</h3>
+              <div class="radial-progress-container">
+                <svg class="radial-progress-svg" viewBox="0 0 36 36">
+                  <path class="radial-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                  <path class="radial-fill" id="today-progress-radial" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                </svg>
+                <div class="radial-text">
+                  <span id="today-completion-pct">0%</span>
+                  <p id="today-tasks-ratio">0 / 10 Tasks</p>
+                </div>
+              </div>
+              <div class="consistency-compact">
+                <span>Consistency Score: <strong id="overall-consistency-score">0%</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Learning Cards (Word of the day, etc) -->
+          <div class="dashboard-learn-row">
+            <!-- Word of the Day -->
+            <div class="card daily-highlight-card">
+              <div class="highlight-badge">Word of the Day</div>
+              <div class="highlight-content">
+                <h3 class="highlight-title" id="wotd-word">Resilience</h3>
+                <span class="phonetic" id="wotd-pronunciation">/rɪˈzɪl.jəns/</span>
+                <button class="speaker-btn" id="play-wotd-btn" title="Listen Pronunciation">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  </svg>
+                </button>
+                <p class="highlight-meaning"><span class="label">Hindi:</span> लचीलापन (कठिनाइयों से उबरने की क्षमता)</p>
+                <p class="highlight-meaning"><span class="label">Meaning:</span> The capacity to recover quickly from difficulties; toughness.</p>
+                <blockquote class="highlight-example" id="wotd-example">"Her resilience helped her overcome the struggles of learning a new language."</blockquote>
+                <button class="action-btn outline-btn save-to-vault-btn" id="save-wotd-btn">Save to Vocab Vault</button>
+              </div>
+            </div>
+
+            <!-- Phrase of the Day -->
+            <div class="card daily-highlight-card">
+              <div class="highlight-badge phrase">Phrase of the Day</div>
+              <div class="highlight-content">
+                <h3 class="highlight-title" id="potd-phrase">Break a leg</h3>
+                <button class="speaker-btn" id="play-potd-btn" title="Listen Pronunciation">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  </svg>
+                </button>
+                <p class="highlight-meaning"><span class="label">Hindi:</span> शुभकामनाएं (विशेष रूप से प्रदर्शन से पहले)</p>
+                <p class="highlight-meaning"><span class="label">Meaning:</span> A way to wish someone good luck, especially before a performance.</p>
+                <blockquote class="highlight-example" id="potd-example">"I know you can do it! Break a leg at your interview today!"</blockquote>
+              </div>
+            </div>
+
+            <!-- Idiom of the Day -->
+            <div class="card daily-highlight-card">
+              <div class="highlight-badge idiom">Idiom of the Day</div>
+              <div class="highlight-content">
+                <h3 class="highlight-title" id="iotd-idiom">Beat around the bush</h3>
+                <button class="speaker-btn" id="play-iotd-btn" title="Listen Pronunciation">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  </svg>
+                </button>
+                <p class="highlight-meaning"><span class="label">Hindi:</span> घुमा-फिराकर बात करना (मुख्य मुद्दे पर न आना)</p>
+                <p class="highlight-meaning"><span class="label">Meaning:</span> Avoid talking about what is important; fail to come to the point.</p>
+                <blockquote class="highlight-example" id="iotd-example">"Stop beating around the bush and tell me what the feedback was."</blockquote>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Motivational Section -->
+          <div class="card motivation-card">
+            <div class="quote-header">💡 Daily Inspiration</div>
+            <p id="motivational-quote">"Consistency beats intensity. 15 minutes of English every day is better than 5 hours on Sunday."</p>
+            <button class="refresh-quote-btn" id="new-quote-btn">Next Quote</button>
+          </div>
+        </section>
+
+
+        <!-- ================= DAILY CHECKLIST VIEW ================= -->
+        <section id="checklist" class="tab-content">
+          <!-- Focus Mode Alert -->
+          <div class="checklist-header-row">
+            <div>
+              <h2>Daily Learning Actions</h2>
+              <p>Complete your tasks to gain XP, level up, and unlock achievements!</p>
+            </div>
+            <button id="focus-mode-toggle" class="action-btn outline-btn">
+              <span class="btn-text">Focus Mode: Off</span>
+            </button>
+          </div>
+
+          <!-- Daily Challenges Banner -->
+          <div class="card challenge-card">
+            <div class="challenge-title-row">
+              <span class="badge challenge-badge">⚡ Daily Bonus Challenge</span>
+              <span class="challenge-xp-reward" id="challenge-xp">+25 XP</span>
+            </div>
+            <p id="challenge-description">Loading daily challenge...</p>
+            <div class="challenge-progress-row">
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="challenge-progress-bar" style="width: 0%;"></div>
+              </div>
+              <span id="challenge-progress-text">0/0</span>
+            </div>
+          </div>
+
+          <!-- Checklist & Tracker Columns Grid -->
+          <div class="checklist-grid">
+            <!-- Left Column: Checkbox Tasks -->
+            <div class="card checklist-card-box">
+              <h3> Checklist Tasks</h3>
+              <div class="checklist-items-container" id="checklist-tasks-list">
+                <!-- Checklist items will be dynamically rendered here -->
+              </div>
+            </div>
+
+            <!-- Right Column: Habit Trackers -->
+            <div class="card trackers-card-box">
+              <h3>📈 Log Practice Details</h3>
+              <p class="subtitle">Record your study numbers to calculate habits consistency.</p>
+              
+              <form class="tracker-form" id="tracker-input-form">
+                <!-- Speaking Minutes -->
+                <div class="input-group">
+                  <label for="track-speaking">Speaking Time (minutes)</label>
+                  <div class="tracker-input-wrapper">
+                    <input type="number" id="track-speaking" min="0" max="600" value="0">
+                    <span class="input-unit">mins</span>
+                  </div>
+                </div>
+
+                <!-- Listening Minutes -->
+                <div class="input-group">
+                  <label for="track-listening">Listening Time (minutes)</label>
+                  <div class="tracker-input-wrapper">
+                    <input type="number" id="track-listening" min="0" max="600" value="0">
+                    <span class="input-unit">mins</span>
+                  </div>
+                </div>
+
+                <!-- Reading Fields -->
+                <div class="input-row-grid">
+                  <div class="input-group">
+                    <label for="track-reading-pages">Pages Read</label>
+                    <input type="number" id="track-reading-pages" min="0" max="500" value="0">
+                  </div>
+                  <div class="input-group">
+                    <label for="track-reading-articles">Articles Read</label>
+                    <input type="number" id="track-reading-articles" min="0" max="50" value="0">
+                  </div>
+                  <div class="input-group">
+                    <label for="track-reading-mins">Reading Time</label>
+                    <div class="tracker-input-wrapper">
+                      <input type="number" id="track-reading-mins" min="0" max="600" value="0">
+                      <span class="input-unit">m</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Writing Fields -->
+                <div class="input-row-grid">
+                  <div class="input-group">
+                    <label for="track-writing-sentences">Sentences</label>
+                    <input type="number" id="track-writing-sentences" min="0" max="1000" value="0">
+                  </div>
+                  <div class="input-group">
+                    <label for="track-writing-paragraphs">Paragraphs</label>
+                    <input type="number" id="track-writing-paragraphs" min="0" max="100" value="0">
+                  </div>
+                  <div class="input-group">
+                    <label for="track-writing-sessions">Sessions</label>
+                    <input type="number" id="track-writing-sessions" min="0" max="50" value="0">
+                  </div>
+                </div>
+
+                <button type="submit" class="action-btn primary-btn submit-trackers-btn">Save Practice Stats</button>
+              </form>
+
+              <!-- Trackers Summary -->
+              <div class="trackers-summary-stats">
+                <div class="tracker-summary-pill">
+                  <span class="label">Speaking Today</span>
+                  <span class="value" id="summary-speaking">0 mins</span>
+                </div>
+                <div class="tracker-summary-pill">
+                  <span class="label">Listening Today</span>
+                  <span class="value" id="summary-listening">0 mins</span>
+                </div>
+                <div class="tracker-summary-pill">
+                  <span class="label">Reading Today</span>
+                  <span class="value" id="summary-reading">0 pages, 0 mins</span>
+                </div>
+                <div class="tracker-summary-pill">
+                  <span class="label">Writing Today</span>
+                  <span class="value" id="summary-writing">0 sentences</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Missions System -->
+          <div class="card missions-card">
+            <h3>🎯 Active Training Missions</h3>
+            <p class="subtitle">Complete long-term goals for bonus badges and large XP rewards!</p>
+            <div class="missions-list" id="missions-container">
+              <!-- Dynamically populated missions -->
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ================= VOCABULARY VAULT VIEW ================= -->
+        <section id="vocabulary" class="tab-content">
+          <!-- Vocabulary Revision System (Random 5 words) -->
+          <div class="card revision-card">
+            <div class="card-header-with-badge">
+              <h3>🔄 Today's Vocabulary Revision</h3>
+              <span class="badge revision-badge">Daily 5 Words Practice</span>
+            </div>
+            <p class="subtitle">Revise older saved vocabulary. Rate if you remember it or need more practice.</p>
+            
+            <div id="revision-arena" class="revision-arena-empty">
+              <!-- Dynamically rendered revision word flashcard -->
+              <div class="flashcard-container" id="revision-flashcard-box">
+                <!-- Content will load here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Vocabulary Vault Management -->
+          <div class="vault-management-header">
+            <div>
+              <h2>Vocabulary Vault</h2>
+              <p>You have saved <strong id="total-vocab-count">0</strong> words to your local library.</p>
+            </div>
+            <button class="action-btn primary-btn" id="open-add-vocab-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              Add New Word
+            </button>
+          </div>
+
+          <!-- Search, Sort & Filters Card -->
+          <div class="card search-filter-card">
+            <div class="filters-grid">
+              <div class="filter-group search-group">
+                <label for="vocab-search">Search Words</label>
+                <input type="text" id="vocab-search" placeholder="Search by word, meaning, or sentence...">
+              </div>
+              <div class="filter-group">
+                <label for="vocab-filter-category">Category</label>
+                <select id="vocab-filter-category">
+                  <option value="all">All Categories</option>
+                  <option value="General">General</option>
+                  <option value="Business/BBA">Business / BBA</option>
+                  <option value="Interview">Interview Prep</option>
+                  <option value="Conversational">Conversational</option>
+                  <option value="Grammar">Grammar Terms</option>
+                  <option value="Idiom/Phrase">Idiom / Phrase</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label for="vocab-filter-difficulty">Difficulty</label>
+                <select id="vocab-filter-difficulty">
+                  <option value="all">All Difficulties</option>
+                  <option value="easy">Easy</option>
+                  <option value="medium">Medium</option>
+                  <option value="hard">Hard</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label for="vocab-sort">Sort By</label>
+                <select id="vocab-sort">
+                  <option value="date-desc">Newest Added</option>
+                  <option value="date-asc">Oldest Added</option>
+                  <option value="alpha-asc">Alphabetical (A-Z)</option>
+                  <option value="alpha-desc">Alphabetical (Z-A)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vocabulary Words List -->
+          <div class="vocab-words-list-grid" id="vocab-list-container">
+            <!-- Vocabulary cards will be rendered dynamically -->
+          </div>
+        </section>
+
+
+        <!-- ================= JOURNAL & NOTES VIEW ================= -->
+        <section id="notes" class="tab-content">
+          <!-- Journal Section -->
+          <div class="journal-wrapper">
+            <div class="section-title-row">
+              <div>
+                <h2>Daily English Journal</h2>
+                <p>Improve writing fluency by reflecting on what you learned today in English.</p>
+              </div>
+              <button class="action-btn primary-btn" id="open-journal-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                </svg>
+                Write Today's Entry
+              </button>
+            </div>
+
+            <!-- Journal Prompts Slider -->
+            <div class="card journal-prompt-card">
+              <div class="prompt-header">✍️ Writing Prompt Suggestion</div>
+              <p id="writing-prompt-text">"Write about your goals for this month and how speaking English fluently will help you achieve them."</p>
+              <button class="refresh-quote-btn" id="new-writing-prompt-btn">New Writing Prompt</button>
+            </div>
+
+            <!-- Journal List -->
+            <div class="journal-entries-grid" id="journal-entries-container">
+              <!-- Journal entries rendered here -->
+            </div>
+          </div>
+
+          <hr class="section-divider">
+
+          <!-- Notes Section -->
+          <div class="notes-wrapper">
+            <div class="section-title-row">
+              <div>
+                <h2>Personal Study Notes</h2>
+                <p>Store grammar structures, rules, vocabulary patterns, and communication cheat-sheets.</p>
+              </div>
+              <button class="action-btn primary-btn" id="open-add-note-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                Create New Note
+              </button>
+            </div>
+
+            <!-- Notes Search & Filter -->
+            <div class="card notes-control-card">
+              <div class="filters-grid">
+                <div class="filter-group search-group">
+                  <label for="note-search">Search Notes</label>
+                  <input type="text" id="note-search" placeholder="Search title or content...">
+                </div>
+                <div class="filter-group">
+                  <label for="note-filter-category">Category</label>
+                  <select id="note-filter-category">
+                    <option value="all">All Categories</option>
+                    <option value="Grammar">Grammar</option>
+                    <option value="Vocabulary">Vocabulary</option>
+                    <option value="Communication">Communication</option>
+                    <option value="Personal Notes">Personal Notes</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Notes Grid -->
+            <div class="notes-grid" id="notes-list-container">
+              <!-- Dynamically generated study notes -->
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ================= PRACTICE ARENA VIEW ================= -->
+        <section id="practice" class="tab-content">
+          <div class="practice-header">
+            <h2>Quick English Practice</h2>
+            <p>Test your knowledge with bite-sized tasks. Gain instant +5 XP for each correct answer!</p>
+          </div>
+
+          <!-- Dynamic Practice Selection Grid -->
+          <div class="practice-categories-grid">
+            <div class="card practice-mode-card" data-mode="mcq">
+              <div class="mode-icon">❓</div>
+              <h3>Multiple Choice Quiz</h3>
+              <p>Choose the correct word or grammar form to complete the sentences.</p>
+              <button class="action-btn primary-btn start-practice-btn">Start MCQ Quiz</button>
+            </div>
+            <div class="card practice-mode-card" data-mode="fill">
+              <div class="mode-icon">✏️</div>
+              <h3>Fill in the Blanks</h3>
+              <p>Type in the correct words to test sentence structure and conjugation.</p>
+              <button class="action-btn primary-btn start-practice-btn">Start Exercise</button>
+            </div>
+            <div class="card practice-mode-card" data-mode="match">
+              <div class="mode-icon">🔗</div>
+              <h3>Word Matching</h3>
+              <p>Match synonyms, antonyms, or English words with Hindi meanings.</p>
+              <button class="action-btn primary-btn start-practice-btn">Start Matching</button>
+            </div>
+            <div class="card practice-mode-card" data-mode="correction">
+              <div class="mode-icon">🛠️</div>
+              <h3>Sentence Correction</h3>
+              <p>Identify and fix common grammatical mistakes in simple English sentences.</p>
+              <button class="action-btn primary-btn start-practice-btn">Fix Sentences</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Speaking Prompts Board -->
+          <div class="card speaking-prompts-card">
+            <div class="card-header-with-badge">
+              <h3>🗣️ Speaking Practice Coach</h3>
+              <span class="badge coaching-badge">Personal Tutor Mode</span>
+            </div>
+            <p class="subtitle">Pick a speaking prompt, speak aloud for 1-2 minutes, and practice thinking in English.</p>
+            
+            <div class="prompt-box">
+              <blockquote id="speaking-prompt-text">"Describe your best friend. Why are they important to you? What qualities do you admire in them?"</blockquote>
+              <div class="prompt-actions">
+                <button class="action-btn outline-btn" id="new-speaking-prompt-btn">New Prompt</button>
+                <button class="action-btn primary-btn" id="play-speaking-prompt-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;vertical-align:middle;margin-right:4px;">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  </svg>
+                  Listen Prompt
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Play Zone Modal Placeholder (rendered when exercise is active) -->
+          <div class="practice-active-zone card" id="practice-playground" style="display:none;">
+            <div class="playground-header">
+              <span class="badge" id="playground-mode-title">Multiple Choice Quiz</span>
+              <button class="close-btn" id="quit-practice-btn">&times;</button>
+            </div>
+            <div class="playground-body" id="playground-body-content">
+              <!-- Loaded dynamically -->
+            </div>
+            <div class="playground-footer">
+              <span id="playground-score">Score: 0</span>
+              <button class="action-btn primary-btn" id="playground-submit-btn">Check Answer</button>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ================= ANALYTICS & ACHIEVEMENTS VIEW ================= -->
+        <section id="analytics" class="tab-content">
+          <h2>Learning Analytics</h2>
+          <p>Analyze your daily study statistics, habit consistency, and milestones.</p>
+
+          <!-- Heatmap Card -->
+          <div class="card heatmap-card-box">
+            <div class="heatmap-header">
+              <h3>Activity Heatmap</h3>
+              <div class="heatmap-legend">
+                <span>Less</span>
+                <span class="level-box lvl-0"></span>
+                <span class="level-box lvl-1"></span>
+                <span class="level-box lvl-2"></span>
+                <span class="level-box lvl-3"></span>
+                <span class="level-box lvl-4"></span>
+                <span>More Activity</span>
+              </div>
+            </div>
+            <p class="subtitle">Check your study patterns over the current and previous months.</p>
+            
+            <div class="heatmap-container-outer">
+              <div class="heatmap-month-labels" id="heatmap-month-headings">
+                <!-- Dynamic headings -->
+              </div>
+              <div class="heatmap-grid" id="activity-heatmap">
+                <!-- Heatmap grid cells (blocks) populated via JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="charts-row">
+            <!-- Weekly Progress Chart -->
+            <div class="card chart-card-box">
+              <h3>Weekly Task Completion</h3>
+              <p class="subtitle">Tasks completed (Monday to Sunday)</p>
+              <div class="chart-viewport" id="weekly-chart-container">
+                <!-- Dynamic SVG Column Bar Chart -->
+              </div>
+            </div>
+
+            <!-- Habit Consistency Breakdown -->
+            <div class="card chart-card-box">
+              <h3>Consistency Breakdown</h3>
+              <p class="subtitle">Percentage of days practice was completed</p>
+              <div class="consistency-bars-list" id="habits-consistency-list">
+                <!-- Dynamic progress bars for speaking, listening, reading, writing, grammar -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Detailed Monthly Metrics and Fluency Estimator -->
+          <div class="analytics-estimator-row">
+            <!-- Monthly Summary stats -->
+            <div class="card estimator-card">
+              <h3>Monthly Summary</h3>
+              <div class="estimator-grid">
+                <div class="estimator-item">
+                  <span class="est-label">Total Study Days</span>
+                  <span class="est-val" id="summary-study-days">0 days</span>
+                </div>
+                <div class="estimator-item">
+                  <span class="est-label">Avg Completion Rate</span>
+                  <span class="est-val" id="summary-completion-rate">0%</span>
+                </div>
+                <div class="estimator-item">
+                  <span class="est-label">XP Earned (Month)</span>
+                  <span class="est-val" id="summary-monthly-xp">0 XP</span>
+                </div>
+                <div class="estimator-item">
+                  <span class="est-label">English Fluency Index</span>
+                  <span class="est-val" id="summary-fluency-index">0/100</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fluency Estimator & Personal coach review -->
+            <div class="card estimator-card">
+              <h3>🗣️ Fluency Estimator</h3>
+              <div class="fluency-score-block">
+                <span class="fluency-score-large" id="personal-fluency-score">0 <small>/ 100</small></span>
+                <div>
+                  <h4 id="fluency-rating">Beginner Explorer</h4>
+                  <p id="fluency-estimate-time">At your current pace, you may reach 3000+ practical English words in 12 months.</p>
+                </div>
+              </div>
+              <div class="fluency-progress-wrapper">
+                <div class="fluency-metric-progress">
+                  <span>Vocabulary Progress</span>
+                  <div class="progress-bar-container"><div class="progress-bar-fill" id="progress-fluency-vocab" style="width:0%"></div></div>
+                </div>
+                <div class="fluency-metric-progress">
+                  <span>Habit Consistency</span>
+                  <div class="progress-bar-container"><div class="progress-bar-fill" id="progress-fluency-consistency" style="width:0%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Achievements Badges Grid -->
+          <div class="achievements-section-wrapper">
+            <h2>Unlocked Badges & Achievements</h2>
+            <div class="achievements-grid" id="achievements-badges-container">
+              <!-- Dynamic achievement medals -->
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ================= SETTINGS VIEW ================= -->
+        <section id="settings" class="tab-content">
+          <h2>Application Settings</h2>
+          <p>Customize your experience, reset milestones, or backup your study database.</p>
+
+          <div class="settings-grid">
+            <!-- Style Options -->
+            <div class="card settings-card">
+              <h3>Visual Options</h3>
+              <div class="setting-option-row">
+                <div>
+                  <span class="setting-title">Theme Selection</span>
+                  <p class="setting-desc">Switch between Light Mode and Elegant Dark theme.</p>
+                </div>
+                <div class="theme-switch-group">
+                  <button class="theme-option-btn" id="theme-btn-light">Light</button>
+                  <button class="theme-option-btn active" id="theme-btn-dark">Dark</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Goal Management -->
+            <div class="card settings-card">
+              <h3>Target & Goal Trackers</h3>
+              <div class="setting-option-row">
+                <div style="flex-grow:1;">
+                  <span class="setting-title">Update English Motivation Goal</span>
+                  <p class="setting-desc">Why are you learning English? (Displayed on your dashboard banner).</p>
+                  <input type="text" id="settings-dream-goal-input" placeholder="e.g. BBA college exams, corporate placement interviews...">
+                </div>
+              </div>
+              <button class="action-btn primary-btn" id="save-settings-goals" style="margin-top: 10px;">Update Goal</button>
+            </div>
+
+            <!-- Database Backup and Sync -->
+            <div class="card settings-card">
+              <h3>Backup & Data Synchronization</h3>
+              <p class="setting-desc">Save your entire study vault, notes, journal entries, streaks, and settings to a JSON file. Import it on another device to continue learning.</p>
+              
+              <div class="backup-action-row" style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <button class="action-btn primary-btn" id="export-data-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;vertical-align:middle;margin-right:4px;">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                  </svg>
+                  Export Data (JSON)
+                </button>
+                
+                <label for="import-data-file" class="action-btn outline-btn" style="cursor: pointer; display: inline-block;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;vertical-align:middle;margin-right:4px;display:inline;">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                  </svg>
+                  Import Data (JSON)
+                </label>
+                <input type="file" id="import-data-file" accept=".json" style="display: none;">
+              </div>
+            </div>
+
+            <!-- Safety Settings -->
+            <div class="card settings-card danger-card">
+              <h3>Factory Reset Systems</h3>
+              <p class="setting-desc">Delete progress caches or completely wipe the browser storage to start fresh. This cannot be undone.</p>
+              
+              <div class="danger-btn-row" style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <button class="action-btn outline-btn danger-outline" id="reset-today-btn">Reset Today's Progress</button>
+                <button class="action-btn primary-btn danger-fill" id="wipe-all-btn">Full System Wipe</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= DIALOG MODALS ================= -->
+  <!-- 1. Dream Goal Modal -->
+  <div class="modal-overlay" id="modal-dream-goal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Change Learning Inspiration</h3>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <div class="modal-body">
+        <label for="input-dream-goal">Why are you learning English? (Select or Type)</label>
+        <select id="select-preset-goals" style="margin-bottom: 15px; width: 100%; padding: 10px; border-radius: 8px;">
+          <option value="">-- Choose a standard reason or type custom below --</option>
+          <option value="Preparing for placement interviews & corporate presentations">Placement Interviews & Jobs</option>
+          <option value="Improving college exams, BBA communication, & academics">BBA & College Academics</option>
+          <option value="Improving daily conversational skills & public speaking confidence">Daily Conversational English</option>
+          <option value="Preparing to work abroad, travel, or global networking">Work/Travel Abroad</option>
+          <option value="Thinking fluently in English without translation pauses">Fluent Self-Confidence</option>
+        </select>
+        <input type="text" id="input-dream-goal" placeholder="Or type your custom goal here..." style="width: 100%; padding: 12px; border-radius: 8px;">
+      </div>
+      <div class="modal-footer">
+        <button class="action-btn outline-btn" data-close>Cancel</button>
+        <button class="action-btn primary-btn" id="save-dream-goal-btn">Save Goal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Add/Edit Vocabulary Word Modal -->
+  <div class="modal-overlay" id="modal-add-vocab">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="vocab-modal-title">Add Word to Vault</h3>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="vocab-edit-id">
+        
+        <div class="input-group">
+          <label for="vocab-input-word">Word *</label>
+          <input type="text" id="vocab-input-word" placeholder="e.g. Eloquent" required>
+        </div>
+
+        <div class="input-group">
+          <label for="vocab-input-meaning">Meaning (English & Hindi translation) *</label>
+          <input type="text" id="vocab-input-meaning" placeholder="e.g. Fluent and persuasive in speaking (सुवक्ता)" required>
+        </div>
+
+        <div class="input-group">
+          <label for="vocab-input-example">Example Sentence *</label>
+          <textarea id="vocab-input-example" placeholder="e.g. He made an eloquent speech at the BBA conference." required></textarea>
+        </div>
+
+        <div class="input-row-grid">
+          <div class="input-group">
+            <label for="vocab-input-category">Category</label>
+            <select id="vocab-input-category">
+              <option value="General">General</option>
+              <option value="Business/BBA">Business / BBA</option>
+              <option value="Interview">Interview Prep</option>
+              <option value="Conversational">Conversational</option>
+              <option value="Grammar">Grammar Terms</option>
+              <option value="Idiom/Phrase">Idiom / Phrase</option>
+            </select>
+          </div>
+          
+          <div class="input-group">
+            <label for="vocab-input-difficulty">Difficulty</label>
+            <select id="vocab-input-difficulty">
+              <option value="easy">Easy</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="action-btn outline-btn" data-close>Cancel</button>
+        <button class="action-btn primary-btn" id="save-vocab-word-btn">Save to Vault</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Add/Edit Notes Modal -->
+  <div class="modal-overlay" id="modal-add-note">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="note-modal-title">Create Study Note</h3>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="note-edit-id">
+        
+        <div class="input-group">
+          <label for="note-input-title">Note Title *</label>
+          <input type="text" id="note-input-title" placeholder="e.g. Active vs Passive Voice Rules" required>
+        </div>
+
+        <div class="input-group">
+          <label for="note-input-category">Category</label>
+          <select id="note-input-category">
+            <option value="Grammar">Grammar</option>
+            <option value="Vocabulary">Vocabulary</option>
+            <option value="Communication">Communication</option>
+            <option value="Personal Notes">Personal Notes</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="note-input-content">Note Content *</label>
+          <textarea id="note-input-content" rows="8" placeholder="Type grammar definitions, guidelines, sentences..." required></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="action-btn outline-btn" data-close>Cancel</button>
+        <button class="action-btn primary-btn" id="save-note-btn">Save Note</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Journal Entry Modal -->
+  <div class="modal-overlay" id="modal-add-journal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="journal-modal-title">Write Daily Journal Entry</h3>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="journal-edit-id">
+        <p class="subtitle" style="margin-top:-10px;margin-bottom:15px;" id="journal-date-tag">Date: June 15, 2026</p>
+        
+        <div class="input-group">
+          <label for="journal-input-content">What did you learn today? What did you speak about or write? (Write at least 3-4 sentences in English) *</label>
+          <textarea id="journal-input-content" rows="10" placeholder="Today, I practiced vocabulary words about business communication. I spoke in English for 15 minutes about my BBA college project. I also learned the idiom 'beat around the bush'..." required></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="action-btn outline-btn" data-close>Cancel</button>
+        <button class="action-btn primary-btn" id="save-journal-btn">Save Entry</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
